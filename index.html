@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>O4 Drill 1</title>
+ <style>
+body{
+    font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    text-align: center;
+    margin-top: 80px;
+    background-color: rgb(230, 227, 173);
+}
+.container{
+    background-color: rgb(255, 225, 135);
+    padding: 20px;
+    width: 300px;
+    margin: auto;
+    border: 1px solid #ccc
+}
+    input{
+        padding: 6px;
+        width: 80%;
+        margin-bottom: 10px;
+    }
+    button{
+        padding: 8px 15px;
+        background-color: lightgreen;
+        font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    }
+    output{
+        margin-top: 15px;
+        text-align:left; 
+    }
+    </style>
+</head>
+<body>
+    <div class="container"> 
+    <h2> Electricity Consumption Classifier </h2>
+    <input type="number" id="score" placeholder="Enter kWh per hour">
+    <br>
+    <button onclick="evaluateScore()"> Consumption Classification </button>
+
+    <div class="output">
+        <p id="status"> </p>
+        <p id="grade"> </p>
+    </div>
+    </div>
+
+
+    <script> 
+    function evaluateScore(){
+        var studentScore = document.getElementById("score").value;
+        if (studentScore === ""){
+            alert("Input your average consumption of kWh.");
+            return; 
+        studentScore = Number(studentScore);
+        }
+        
+        if (studentScore < 0) {
+            alert("kWh consumption cannot be negative.");
+            return;
+
+        }
+        studentScore=Number(studentScore) ; 
+        var passStatus = "";
+        if(studentScore >=100){
+            passStatus = "Status : Lifeline Consumer";
+        }
+         if(studentScore >=101){
+            passStatus = "Status : Low Consumption";
+        }
+         if(studentScore >=201){
+            passStatus = "Status : Average Consumption";
+        }
+         if(studentScore >=301){
+            passStatus = "Status : High Consumption";
+        }
+        if (studentScore >=500){
+            passStatus = "Status : Very High Consumption";
+        }
+
+        var letterGrade ="";
+        if(studentScore >=100){letterGrade = "Discounted Electricity Rates";}
+        if(studentScore >=101){letterGrade = "Normal Residential Rate";}
+        if(studentScore >=201){letterGrade = "Typical Electricity Usage";}
+        if(studentScore >=301){letterGrade = "Higher Electricity Usage";}
+        if(studentScore >=500){letterGrade = "Heavy Electricity Usage";}
+
+        var gradeRemark ="";
+        switch(letterGrade){
+
+            case "A":
+            break; 
+
+             case "B":
+            break; 
+
+
+             case "C":
+            break; 
+
+            default: 
+        }
+            document.getElementById("status").innerHTML =passStatus
+            document.getElementById('grade').innerHTML= "Grade: "+ letterGrade + " "+ gradeRemark; 
+    }    
+    </script>
+</body>
+</html>
